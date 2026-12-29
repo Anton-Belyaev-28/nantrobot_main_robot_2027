@@ -1,0 +1,11 @@
+# Raspberry Pi Camera Module 3 Wide (IMX708, 2.75 mm lens, 102 deg horizontal).
+# NOT CALIBRATED: computed from the data sheet, with no lens distortion. Good enough to see the
+# system run, not to pick up boxes. scripts/calibrate_camera.py writes the real values.
+calibrated: false
+width: 2304
+height: 1296
+fx: 982.0
+fy: 982.0
+cx: 1152.0
+cy: 648.0
+distortion: [0.0, 0.0, 0.0, 0.0, 0.0]   # OpenCV order: k1 k2 p1 p2 k3 [k4 k5 k6]

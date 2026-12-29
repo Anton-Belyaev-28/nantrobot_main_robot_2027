@@ -1,0 +1,60 @@
+# Vision settings. Lengths are in metres, angles in degrees unless a name says otherwise.
+
+# Camera pose in base_link (x forward, y left, z up, base_link on the floor under the robot).
+# pitch is positive when the camera looks down. PROVISIONAL: replace with scripts/calibrate_mount.py.
+camera_mount:
+  x: 0.10
+  y: 0.0
+  z: 0.30
+  roll: 0.0
+  pitch: 35.0
+  yaw: 0.0
+  angle_sigma: 0.5      # how well the angles are known; feeds the published covariances
+  position_sigma: 0.003
+
+detector:
+  dictionary: DICT_4X4_50
+  min_side_px: 12.0     # shorter tags are too noisy to use
+  corner_sigma_px: 0.5
+
+# Fixed tags printed on the playmat. Map frame: origin at the front left corner of the table seen
+# from the audience, x along the 3 m side, y away from the audience.
+# yaw is the direction of the tag's top edge read from left to right.
+arena:
+  size: [3.0, 2.0]
+  tag_size: 0.10
+  tags:
+    20: {x: 0.6, y: 1.4, yaw: 0.0}
+    21: {x: 2.4, y: 1.4, yaw: 0.0}
+    22: {x: 0.6, y: 0.6, yaw: 0.0}
+    23: {x: 2.4, y: 0.6, yaw: 0.0}
+  max_rms_px: 8.0       # a worse fit means a wrong tag or a wrong camera mount, so no pose is published
+
+boxes:
+  # The official 2027 rules (1.0, D.4) put tag 13 on every box, so boxes with a shared id are told
+  # apart by where they are. A box with any other id is taken to be the only one with that id, and is
+  # followed by it. List the ids in unique_tag_ids once they are known, to ignore stray tags.
+  shared_tag_ids: [13]
+  unique_tag_ids: all   # all, or a list. The fixed tags above are never boxes.
+  ignored_tag_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]   # tags on the robots (general rules, G.6)
+  tag_size: 0.08        # PROVISIONAL: black square without the white margin. Measure it on a real box.
+  size: [0.32, 0.11, 0.11]
+  tag_x_along_length: true   # the tag's top edge runs along the long side of the box
+  lying_heights: [0.055, 0.165, 0.275, 0.375]   # centre height: stacked 1, 2 or 3 high, or on two standing boxes
+  standing_heights: [0.16]
+  height_tolerance: 0.03     # snap to a height above when this close
+  max_rms_px: 2.5            # a worse upright fit means the box leans
+  max_range: 2.5
+
+tracker:
+  confirm_hits: 3
+  max_misses: 15        # frames in a row a box may be missing where it should be visible
+  match_distance: 0.08
+  max_pose_sigma: 0.05  # a less certain robot pose from the fixed tags does not place boxes on the map
+
+robot:                  # footprint from nantrobot_description/config/robot.yaml
+  front: 0.21
+  rear: 0.13
+  width: 0.245
+  carrying_offset: 0.34
+  approach_margin: 0.03

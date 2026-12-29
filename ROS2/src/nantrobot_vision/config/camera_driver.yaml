@@ -1,0 +1,12 @@
+# camera_ros parameters. Capital names are libcamera controls.
+/vision/camera:
+  ros__parameters:
+    sensor_mode: "2304:1296"     # full field of view; the 1536x864 mode is cropped
+    width: 1536
+    height: 864
+    format: YUYV                 # its grey values are read directly; BGR888 works too, for more load
+    frame_id: camera_optical_frame
+    FrameDurationLimits: [100000, 100000]   # microseconds: 10 images per second, set for a Pi 4B
+    AeExposureMode: 1            # short exposures, to limit motion blur
+    AfMode: 0                    # manual: autofocus would change the calibration
+    LensPosition: 1.5            # dioptres (1/m), sharp around 0.7 m
